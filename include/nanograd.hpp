@@ -68,9 +68,17 @@ public:
         }
     }
 
+    void reserve(std::size_t total) {
+        nodes_.reserve(total);
+    }
+
+    void clear() {
+        nodes_.clear();
+    }
+
     void backwards(Var var) {
         uint32_t loss_id = var.id_;
-        
+
         nodes_[loss_id].grad_ = 1.0f;
 
         for(int i = static_cast<int>(loss_id); i >= 0; --i) {

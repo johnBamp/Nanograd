@@ -3,6 +3,7 @@
 
 int main() {
     nano::Graph graph;
+    graph.reserve(10);
 
     auto x = graph.var(0.75);
     auto y = graph.var(0.25);
